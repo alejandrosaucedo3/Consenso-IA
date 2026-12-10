@@ -1,0 +1,33 @@
+name: TimesFM 3.0 CPU test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/timesfm3.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU PyTorch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install TimesFM
+        run: pip install 'git+https://github.com/google-research/timesfm.git'
+      - name: Test non-commercial synthetic forecast
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from timesfm3 import TimesFM3Forecaster
+          model = TimesFM3Forecaster.from_pretrained("google/timesfm-3.0-pytorch")
+          output = model.predict(context=np.sin(np.linspace(0,20,100)), horizon=32)
+          assert np.isfinite(np.asarray(output.forecast)).all()
+          print(output.forecast)
+          PY
