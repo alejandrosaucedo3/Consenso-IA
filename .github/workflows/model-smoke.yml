@@ -1,0 +1,51 @@
+name: Model CPU smoke tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/model-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [timesfm, chronos]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU PyTorch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install model
+        run: |
+          if [ "${{ matrix.model }}" = timesfm ]; then
+            pip install 'timesfm[torch]'
+          else
+            pip install chronos-forecasting
+          fi
+      - name: Test inference
+        env:
+          MODEL: ${{ matrix.model }}
+          OMP_NUM_THREADS: '2'
+        run: |
+          python - <<'PY'
+          import os, numpy as np, torch
+          x = np.sin(np.arange(128)/8).astype(np.float32)
+          if os.environ['MODEL'] == 'timesfm':
+              import timesfm
+              model = timesfm.TimesFM_2p5_200M_torch.from_pretrained("google/timesfm-2.5-200m-pytorch")
+              model.compile(timesfm.ForecastConfig(max_context=256,max_horizon=16))
+              point, quantiles = model.forecast(horizon=8, inputs=[x])
+              assert np.isfinite(point).all()
+              print(point)
+          else:
+              from chronos import ChronosPipeline
+              model = ChronosPipeline.from_pretrained("amazon/chronos-t5-small",device_map="cpu",torch_dtype=torch.float32)
+              result = model.predict(torch.tensor(x),prediction_length=8,num_samples=4)
+              assert torch.isfinite(result).all()
+              print(result)
+          PY
