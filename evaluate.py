@@ -2,6 +2,9 @@ import os,json,urllib.request,urllib.parse
 import numpy as np
 import torch
 model_name=os.environ["MODEL"]
+torch.manual_seed(42)
+np.random.seed(42)
+torch.set_num_threads(2)
 def load(dataset,start,maxball,bonus):
     q=urllib.parse.urlencode({"$limit":5000,"$order":"draw_date ASC","$where":f"draw_date >= '{start}'"})
     with urllib.request.urlopen("https://data.ny.gov/resource/"+dataset+".json?"+q,timeout=60) as r:
@@ -38,11 +41,17 @@ results={}
 for name,ds,start,m,b in [("powerball","d6yy-54nr","2015-10-07",69,26),("megamillions","5xaw-6ayf","2025-04-08",70,24)]:
     data=load(ds,start,m,b)
     if len(data)<60: raise ValueError("Insufficient history")
+    holdout=min(500 if name=="powerball" else 100,len(data)-60)
     scores=[]; baseline=[]
-    for i in range(len(data)-20,len(data)):
+    for i in range(len(data)-holdout,len(data)):
         p=decode(forecast(data[max(0,i-256):i]),m,b)
         scores.append(score(p,data[i]))
         baseline.append(score(list(rng.choice(np.arange(1,m+1),5,replace=False))+[int(rng.integers(1,b+1))],data[i]))
-    results[name]={"draws":len(data),"holdout":20,"model_mean":np.mean(scores,axis=0).tolist(),"random_mean":np.mean(baseline,axis=0).tolist(),"expected_random":[25/m,1/b]}
+    sim=np.random.default_rng(2026)
+    null_main=sim.hypergeometric(5,m-5,5,size=(10000,holdout)).sum(axis=1)
+    null_bonus=sim.binomial(holdout,1/b,size=10000)
+    observed=np.sum(scores,axis=0)
+    p=[float((1+np.sum(null_main>=observed[0]))/10001),float((1+np.sum(null_bonus>=observed[1]))/10001)]
+    results[name]={"draws":len(data),"holdout":holdout,"model_mean":np.mean(scores,axis=0).tolist(),"random_mean":np.mean(baseline,axis=0).tolist(),"expected_random":[25/m,1/b],"observed_totals":observed.tolist(),"null_simulations":10000,"null_95_percent_main":np.quantile(null_main,[.025,.975]).tolist(),"null_95_percent_bonus":np.quantile(null_bonus,[.025,.975]).tolist(),"p_one_sided":p,"p_bonferroni_12":[min(1,12*v) for v in p],"per_draw_scores":scores}
 with open("evaluation-"+model_name+".json","w") as f: json.dump(results,f,indent=2)
 print(json.dumps(results,indent=2))
