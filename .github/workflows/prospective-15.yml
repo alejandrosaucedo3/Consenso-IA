@@ -1,0 +1,111 @@
+name: Prospective 15-method virtual forecasts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/prospective-15.yml'
+      - 'prospective_generate.py'
+      - 'prospective_methods.py'
+  schedule:
+    - cron: '0 15,18 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: prospective-15
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.plan.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: plan
+        run: |
+          python -m py_compile prospective_generate.py prospective_methods.py
+          python prospective_generate.py prepare
+          python -c 'import json; print("needed="+str(bool(json.load(open("run-input/plan.json"))["games"])).lower())' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prospective-input
+          path: run-input/plan.json
+          if-no-files-found: error
+  predict:
+    needs: prepare
+    if: needs.prepare.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [chronos, timesfm, timesfm3, other]
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: prospective-input
+          path: run-input
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          case "$GROUP" in
+            chronos) pip install numpy chronos-forecasting ;;
+            timesfm) pip install numpy 'timesfm[torch]' ;;
+            timesfm3) pip install numpy 'git+https://github.com/google-research/timesfm.git' ;;
+            other) pip install numpy scikit-learn xgboost lightgbm ;;
+          esac
+      - run: python prospective_generate.py "$GROUP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prospective-part-${{ matrix.group }}
+          path: run-output/*.json
+          if-no-files-found: error
+  freeze:
+    needs: [prepare, predict]
+    if: needs.prepare.outputs.needed == 'true' && needs.predict.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: prospective-input
+          path: run-input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prospective-part-*
+          merge-multiple: true
+          path: run-output
+      - run: python prospective_generate.py combine
+      - name: Commit prospective records before draw
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prospective/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Freeze virtual forecasts for upcoming draws"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prospective-frozen-records
+          path: prospective/**/*.json
+          if-no-files-found: error
