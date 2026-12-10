@@ -93,6 +93,14 @@ for game,ds,start,end,m,b in [("powerball","d6yy-54nr","2015-10-07","2026-12-10"
     assert all(list(maps[name])==test for name in BASE)
     idx={d:i for i,d in enumerate(dates)}
     rng=np.random.default_rng(2026);control=np.random.default_rng(42)
+    seed=2026
+    def legacy_vote(values,maximum):
+        global seed
+        options=[]
+        for v in range(1,maximum+1):
+            seed=(1664525*seed+1013904223)&0xffffffff
+            options.append((-values.count(v),seed,v))
+        return [v for _,_,v in sorted(options)]
     scores={k:[] for k in ALL+("ensemble_three","ensemble_all","random_control")}
     per_draw=[]
     for j,day in enumerate(test):
@@ -111,7 +119,7 @@ for game,ds,start,end,m,b in [("powerball","d6yy-54nr","2015-10-07","2026-12-10"
         preds["weighted_frequency"]=rank(w@ar,w@zr,rng)
         preds["bayesian"]=rank(rng.beta(ar.sum(0)+1,len(ar)-ar.sum(0)+1),rng.beta(zr.sum(0)+1,len(zr)-zr.sum(0)+1),rng)
         preds["intervals"]=rank(interval(ar),interval(zr),rng)
-        preds["ensemble_three"]=vote([preds[k] for k in BASE],m,b,rng)
+        preds["ensemble_three"]=legacy_vote([v for k in BASE for v in preds[k][:5]],m)[:5]+legacy_vote([preds[k][5] for k in BASE],b)[:1]
         preds["ensemble_all"]=vote([preds[k] for k in ALL],m,b,rng)
         preds["random_control"]=sorted(control.choice(np.arange(1,m+1),5,replace=False).tolist())+[int(control.integers(1,b+1))]
         daily={k:score(p,y) for k,p in preds.items()}
