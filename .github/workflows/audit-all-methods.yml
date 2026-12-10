@@ -1,0 +1,28 @@
+name: All methods historical audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/audit-all-methods.yml', 'audit_all_methods.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy scikit-learn xgboost lightgbm
+      - run: python -m py_compile audit_all_methods.py
+      - run: python audit_all_methods.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-methods-audit
+          path: all-methods-audit.json
+          if-no-files-found: error
