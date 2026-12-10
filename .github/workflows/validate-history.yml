@@ -1,0 +1,55 @@
+name: Independent retrospective validation
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/validate-history.yml']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [timesfm, chronos, timesfm3]
+    env:
+      MODEL: ${{ matrix.model }}
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          case "$MODEL" in
+            timesfm) pip install 'timesfm[torch]' ;;
+            chronos) pip install chronos-forecasting ;;
+            timesfm3) pip install 'git+https://github.com/google-research/timesfm.git' ;;
+          esac
+      - run: python validate_history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ matrix.model }}
+          path: evaluation-*.json
+          if-no-files-found: error
+  consensus:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validation-*
+          path: inputs
+      - run: python validate_consensus.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consensus-validation
+          path: validation-summary.json
+          if-no-files-found: error
