@@ -1,0 +1,37 @@
+name: Historical evaluation
+on:
+  workflow_dispatch:
+  push:
+    paths: ['evaluate.py', '.github/workflows/evaluate.yml']
+  schedule:
+    - cron: '0 15 * * 0,2,3,4,6'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [timesfm, chronos, timesfm3]
+    env:
+      MODEL: ${{ matrix.model }}
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          case "$MODEL" in
+            timesfm) pip install 'timesfm[torch]' ;;
+            chronos) pip install chronos-forecasting ;;
+            timesfm3) pip install 'git+https://github.com/google-research/timesfm.git' ;;
+          esac
+      - run: python evaluate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ matrix.model }}
+          path: evaluation-*.json
