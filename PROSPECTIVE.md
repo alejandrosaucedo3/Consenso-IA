@@ -1,0 +1,3 @@
+# Prospective virtual evaluation
+
+Freeze equal model weights (1/3 each) before evaluation. No real-money wagering. Use only information available before each draw. Record timestamp, data cutoff, model versions, seeds and immutable output hashes before outcomes are known. Compare aggregate overlap scores against a uniform random null with identical sample sizes. Review at 50 and 100 draws per lottery; adjust for multiple comparisons. Do not tune on the prospective holdout. Report failures and missing draws separately. Historical tests found no statistically significant advantage. Implementation of automated consensus and timestamped scoring remains pending.
