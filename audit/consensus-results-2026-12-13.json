@@ -1,0 +1,130 @@
+[
+  {
+    "game": "powerball",
+    "date": "2026-12-12",
+    "actual": [
+      19,
+      33,
+      51,
+      54,
+      55,
+      25
+    ],
+    "lines": [
+      {
+        "prediction": [
+          4,
+          11,
+          42,
+          57,
+          65,
+          21
+        ],
+        "white": 0,
+        "special": 0
+      },
+      {
+        "prediction": [
+          7,
+          10,
+          59,
+          64,
+          65,
+          23
+        ],
+        "white": 0,
+        "special": 0
+      },
+      {
+        "prediction": [
+          14,
+          19,
+          28,
+          44,
+          65,
+          2
+        ],
+        "white": 1,
+        "special": 0
+      },
+      {
+        "prediction": [
+          4,
+          7,
+          10,
+          11,
+          65,
+          21
+        ],
+        "white": 0,
+        "special": 0
+      }
+    ],
+    "provenance": "User supplied pre-draw lines in conversation; independent timestamp not verified",
+    "source": "https://www.powerball.com/draw-result?date=2026-12-12&gc=powerball"
+  },
+  {
+    "game": "megamillions",
+    "date": "2026-12-11",
+    "actual": [
+      10,
+      19,
+      33,
+      40,
+      41,
+      1
+    ],
+    "lines": [
+      {
+        "prediction": [
+          18,
+          40,
+          42,
+          61,
+          62,
+          12
+        ],
+        "white": 1,
+        "special": 0
+      },
+      {
+        "prediction": [
+          8,
+          11,
+          18,
+          42,
+          62,
+          2
+        ],
+        "white": 0,
+        "special": 0
+      },
+      {
+        "prediction": [
+          10,
+          18,
+          26,
+          27,
+          49,
+          5
+        ],
+        "white": 1,
+        "special": 0
+      },
+      {
+        "prediction": [
+          8,
+          18,
+          40,
+          42,
+          62,
+          12
+        ],
+        "white": 1,
+        "special": 0
+      }
+    ],
+    "provenance": "User supplied pre-draw lines in conversation; independent timestamp not verified",
+    "source": "Previous report; not independently rechecked this run"
+  }
+]
