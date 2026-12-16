@@ -170,7 +170,32 @@ def null_mc(records,keys,m,b,seed,nsim=1000000):
     for j,k in enumerate(keys):
         observed=sum(sum(sum(score(l,y)) for l in r["lines"][k]) for r,y in records)
         p=(1+int((hits[j]>=observed).sum()))/(nsim+1)
-        out[k]={"observed_joint":observed,"null_mean":float(hits[j].mean()),"p_one_sided":p,"p_bonferroni":min(1,p*len(keys)*len(CUTS)*2),"simulations":nsim}
+        out[k]={"observed_joint":observed,"null_mean":float(hits[j].mean()),"conditional_tail_fraction":p,"interpretation":"fixed realized portfolios; descriptive, not calibrated for adaptive generation","simulations":nsim}
+    return out
+def sequential_evidence(records,keys,m,b):
+    # Valid conditional fair-draw likelihood ratios even for adaptive portfolios.
+    # Fixed mixture of four exponential tilts; each factor has conditional mean 1.
+    out={}; lambdas=(.1,.25,.5,1.)
+    for k in keys:
+        log_e=np.zeros(len(lambdas))
+        for r,y in records:
+            wm=np.zeros(m);bm=np.zeros(b)
+            ls=r["lines"][k]
+            for l in ls:
+                for n in l[:5]:wm[n-1]+=1
+                bm[l[5]-1]+=1
+            obs=sum(sum(score(l,y)) for l in ls)
+            for j,lam in enumerate(lambdas):
+                dp=np.zeros(6);dp[0]=1
+                for weight in np.exp(lam*wm):
+                    for i in range(5,0,-1):dp[i]+=weight*dp[i-1]
+                mgf=dp[5]/math.comb(m,5)*np.exp(lam*bm).mean()
+                log_e[j]+=lam*obs-math.log(mgf)
+        peak=float(log_e.max())
+        log_mix=peak+math.log(float(np.exp(log_e-peak).mean()))
+        # 13 pre-registered portfolios, 2 lotteries, 4 planned cuts.
+        # Conservative fixed-cut correction; no optional stopping claim for p.
+        out[k]={"log_e_value":log_mix,"p_bound":min(1.,math.exp(-min(max(log_mix,0),700))),"p_bound_bonferroni":min(1.,104*math.exp(-min(max(log_mix,0),700)))}
     return out
 def summarize(g,records):
     m,b=GAMES[g][2:4];out={}
@@ -213,7 +238,7 @@ def run():
             rs=records[:n];keys=sorted(set.intersection(*(set(r["lines"]) for r,y in rs)))
             cp=REPORT/g/("cut-"+str(n)+".json")
             if not cp.exists():
-                write_new(cp,{"draws":n,"dates":[r["target"] for r,y in rs],"metrics":summarize(g,rs),"monte_carlo":null_mc(rs,keys,m,b,int(digest([VERSION,g,n])[:16],16))})
+                write_new(cp,{"draws":n,"dates":[r["target"] for r,y in rs],"metrics":summarize(g,rs),"monte_carlo":null_mc(rs,keys,m,b,int(digest([VERSION,g,n])[:16],16)),"sequential_evidence":sequential_evidence(rs,keys,m,b)})
             report["cuts"][str(n)]=str(cp)
         write_report(REPORT/g/"latest.json",report);print("SCORED",g,len(records),flush=True)
 if __name__=="__main__":run()
