@@ -45,7 +45,7 @@ def sample(a,z,rng):
     def probs(v):
         v=np.asarray(v,float); v=np.maximum(v,0)+.02
         return v/v.sum()
-    return sorted(rng.choice(len(a),5,replace=False,p=probs(a)).astype(int).__add__(1).tolist())+[int(rng.choice(len(z),p=probs(z)))+1]
+    return sorted((rng.choice(len(a),5,replace=False,p=probs(a)).astype(int)+1).tolist())+[int(rng.choice(len(z),p=probs(z)))+1]
 def variants(a,z,rng,n=4):
     ls=[]
     while len(ls)<n-1:
@@ -195,7 +195,7 @@ def run():
         path=OUT/g/(day+".json");src=ROOT/g/(day+".json")
         previous=[(r,y) for r,y in originals if r["target"]<day]
         # No backfill. Only freeze when official previous draw is present.
-        if not path.exists() and src.exists() and now()<deadline(day) and dates[-1]==preceding(g,dt.date.fromisoformat(day)).isoformat():
+        if len(list((OUT/g).glob("*.json")))<100 and not path.exists() and src.exists() and now()<deadline(day) and dates[-1]==preceding(g,dt.date.fromisoformat(day)).isoformat():
             r=verified(src,g); h=[v for d,v in zip(dates,data) if d<day]
             if len(h)<50:raise ValueError("insufficient history")
             ls,meta=make(g,r,previous,h)
