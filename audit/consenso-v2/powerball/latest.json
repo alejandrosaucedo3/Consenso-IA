@@ -1,0 +1,280 @@
+{
+  "game": "powerball",
+  "protocol": "virtual-v2.0",
+  "resolved_draws": 0,
+  "metrics": {},
+  "v1_all_resolved": {
+    "chronos": {
+      "draws": 2,
+      "lines": 10,
+      "white": 3,
+      "special": 0,
+      "white_hist": [
+        7,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 40,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.3
+    },
+    "timesfm": {
+      "draws": 2,
+      "lines": 10,
+      "white": 4,
+      "special": 0,
+      "white_hist": [
+        6,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 40,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.4
+    },
+    "timesfm3": {
+      "draws": 2,
+      "lines": 10,
+      "white": 1,
+      "special": 0,
+      "white_hist": [
+        9,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 41,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.1
+    },
+    "random_forest": {
+      "draws": 2,
+      "lines": 10,
+      "white": 2,
+      "special": 1,
+      "white_hist": [
+        8,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 36,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.2
+    },
+    "xgboost": {
+      "draws": 2,
+      "lines": 10,
+      "white": 3,
+      "special": 1,
+      "white_hist": [
+        7,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 39,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.3
+    },
+    "lightgbm": {
+      "draws": 2,
+      "lines": 10,
+      "white": 3,
+      "special": 2,
+      "white_hist": [
+        7,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 35,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.3
+    },
+    "lstm": {
+      "draws": 2,
+      "lines": 10,
+      "white": 4,
+      "special": 0,
+      "white_hist": [
+        7,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 42,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.4
+    },
+    "arima_1_0_0": {
+      "draws": 2,
+      "lines": 10,
+      "white": 5,
+      "special": 1,
+      "white_hist": [
+        6,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 39,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.5
+    },
+    "markov": {
+      "draws": 2,
+      "lines": 10,
+      "white": 8,
+      "special": 0,
+      "white_hist": [
+        2,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 25,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.8
+    },
+    "historical_frequency": {
+      "draws": 2,
+      "lines": 10,
+      "white": 1,
+      "special": 0,
+      "white_hist": [
+        9,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 29,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.1
+    },
+    "weighted_frequency": {
+      "draws": 2,
+      "lines": 10,
+      "white": 3,
+      "special": 0,
+      "white_hist": [
+        7,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 26,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.3
+    },
+    "bayesian": {
+      "draws": 2,
+      "lines": 10,
+      "white": 3,
+      "special": 0,
+      "white_hist": [
+        7,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 30,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.3
+    },
+    "intervals": {
+      "draws": 2,
+      "lines": 10,
+      "white": 4,
+      "special": 0,
+      "white_hist": [
+        6,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 22,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.4
+    },
+    "ensemble_three": {
+      "draws": 2,
+      "lines": 10,
+      "white": 2,
+      "special": 0,
+      "white_hist": [
+        8,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 19,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.2
+    },
+    "ensemble_all": {
+      "draws": 2,
+      "lines": 10,
+      "white": 0,
+      "special": 0,
+      "white_hist": [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage_white_sum": 20,
+      "expected_white": 3.6231884057971016,
+      "expected_special": 0.38461538461538464,
+      "white_per_line": 0.0
+    }
+  },
+  "pending_target": "2026-12-16",
+  "cuts": {}
+}
