@@ -30,5 +30,5 @@ class V2Tests(unittest.TestCase):
         result=v.null_mc([(r,[1,2,3,4,5,1])],["a"],69,26,123,nsim=10000)["a"]
         self.assertEqual(result["observed_joint"],24)
         self.assertLess(abs(result["null_mean"]-4*(25/69+1/26)),.12)
-        self.assertLess(result["p_one_sided"],.01)
+        self.assertLess(result["conditional_tail_fraction"],.01)
 if __name__=="__main__":unittest.main()
