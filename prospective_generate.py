@@ -1,5 +1,5 @@
 """Virtual prospective experiment; no real-money wagering."""
-import datetime as dt, hashlib, json, os, random, sys, urllib.parse, urllib.request
+import datetime as dt, hashlib, json, os, random, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -28,10 +28,28 @@ def preceding(game,d):
     d-=dt.timedelta(days=1)
     while d.weekday() not in GAMES[game][4]:d-=dt.timedelta(days=1)
     return d
+def fetch_history_json(url, attempts=5):
+    """Retry transient upstream failures; never substitute stale/synthetic results."""
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(url, timeout=90) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == attempts-1:
+                raise
+            error = f"HTTP {exc.code}"
+            exc.close()
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt == attempts-1:
+                raise
+            error = str(exc)
+        delay = min(4 * 2**attempt, 60)
+        print(f"History source unavailable ({error}); retry {attempt+2}/{attempts} in {delay}s", file=sys.stderr, flush=True)
+        time.sleep(delay)
 def history(game,target):
     ds,start,m,b,_=GAMES[game]
     q=urllib.parse.urlencode({"$limit":5000,"$order":"draw_date ASC","$where":f"draw_date >= '{start}' AND draw_date < '{target}'"})
-    with urllib.request.urlopen("https://data.ny.gov/resource/"+ds+".json?"+q,timeout=90) as r:raw=json.load(r)
+    raw=fetch_history_json("https://data.ny.gov/resource/"+ds+".json?"+q)
     dates=[];data=[]
     for row in raw:
         v=list(map(int,row["winning_numbers"].split()))
