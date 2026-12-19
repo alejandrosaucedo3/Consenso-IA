@@ -1,0 +1,3 @@
+# Consenso IA — instrucciones de trabajo
+
+Antes de cualquier consulta, evaluación, pronóstico o ejecución, lee y aplica [PROTOCOLO_OPERATIVO.md](PROTOCOLO_OPERATIVO.md) como procedimiento obligatorio. Usa GitHub como fuente canónica, valida líneas congeladas y resultados oficiales por fecha, conserva versiones previas, registra evaluación y verifica generación de la siguiente fecha. No reconstruyas retrospectivamente ni inventes ejecuciones; agota la secuencia de recuperación documentada antes de declarar bloqueo. Mantén V1, V2 y series legacy separadas. Exclusivamente investigación virtual; no modificar los algoritmos sin autorización y versión nueva.
