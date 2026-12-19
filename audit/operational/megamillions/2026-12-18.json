@@ -1,0 +1,2596 @@
+{
+  "protocol": "operational-v1",
+  "game": "megamillions",
+  "draw_date": "2026-12-18",
+  "official_winning_numbers": [
+    17,
+    48,
+    50,
+    55,
+    70,
+    13
+  ],
+  "official_sources": [
+    "https://www.megamillions.com/winning-numbers",
+    "https://www.texaslottery.com/export/sites/lottery/Games/Mega_Millions/Winning_Numbers/"
+  ],
+  "prize_source": "https://www.texaslottery.com/export/sites/lottery/Games/Mega_Millions/Winning_Numbers/details.html_1158402797.html",
+  "virtual_only": true,
+  "prize_assumption": "Minimum 2X; per-ticket multiplier unknown",
+  "note": "V1 and V2 separate; V2 includes V1 comparators and uniform control; totals are not independent and do not indicate real winnings. Record hashes/timestamps verified, independent commit timestamp not established here.",
+  "evaluations": [
+    {
+      "protocol": "virtual-v1: point methods use one original forecast plus four seeded Gaussian variants; ranked methods use seeded Gumbel variants; ensembles use equal-weight votes; no proven advantage",
+      "source_path": "prospective/megamillions/2026-12-18.json",
+      "source_blob_sha": "8ca36c6f72a987fa5d09fa1fe8593f04c83bcd3d",
+      "source_record_sha256": "971d33443baab98e72124f76aad60c3e071cca6ee9fcae4b1bae148fdd5254c5",
+      "generated_utc": "2026-12-16T15:40:11.312027+00:00",
+      "data_cutoff": "2026-12-15",
+      "deadline_et": "2026-12-18T20:00:00-05:00",
+      "canonical_sha256_verified": true,
+      "generated_timestamp_before_cutoff": true,
+      "commit_timestamp_verified_independently": false,
+      "group_count": 15,
+      "lines_scored": 75,
+      "unique_combinations": 75,
+      "duplicates": [],
+      "per_method": {
+        "chronos": {
+          "lines": 5,
+          "white_hits": 2,
+          "special_hits": 1,
+          "white_distribution": [
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 1,
+          "virtual_prize_usd": 10
+        },
+        "timesfm": {
+          "lines": 5,
+          "white_hits": 1,
+          "special_hits": 0,
+          "white_distribution": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "timesfm3": {
+          "lines": 5,
+          "white_hits": 2,
+          "special_hits": 0,
+          "white_distribution": [
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "random_forest": {
+          "lines": 5,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            3,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "xgboost": {
+          "lines": 5,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            2,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "lightgbm": {
+          "lines": 5,
+          "white_hits": 4,
+          "special_hits": 0,
+          "white_distribution": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "lstm": {
+          "lines": 5,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            3,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "arima_1_0_0": {
+          "lines": 5,
+          "white_hits": 0,
+          "special_hits": 1,
+          "white_distribution": [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 1,
+          "virtual_prize_usd": 10
+        },
+        "markov": {
+          "lines": 5,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            3,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "historical_frequency": {
+          "lines": 5,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            3,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "weighted_frequency": {
+          "lines": 5,
+          "white_hits": 4,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "bayesian": {
+          "lines": 5,
+          "white_hits": 1,
+          "special_hits": 0,
+          "white_distribution": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "intervals": {
+          "lines": 5,
+          "white_hits": 5,
+          "special_hits": 0,
+          "white_distribution": [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "ensemble_three": {
+          "lines": 5,
+          "white_hits": 1,
+          "special_hits": 0,
+          "white_distribution": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "ensemble_all": {
+          "lines": 5,
+          "white_hits": 5,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        }
+      },
+      "prize_lines": 2,
+      "virtual_prize_usd": 20,
+      "scored_lines": [
+        {
+          "method": "chronos",
+          "line": 1,
+          "combination": [
+            13,
+            28,
+            31,
+            48,
+            59,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "chronos",
+          "line": 2,
+          "combination": [
+            14,
+            20,
+            26,
+            49,
+            56,
+            11
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "chronos",
+          "line": 3,
+          "combination": [
+            12,
+            30,
+            32,
+            51,
+            58,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "chronos",
+          "line": 4,
+          "combination": [
+            15,
+            26,
+            27,
+            48,
+            59,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "chronos",
+          "line": 5,
+          "combination": [
+            13,
+            30,
+            32,
+            54,
+            60,
+            13
+          ],
+          "white_matches": [],
+          "special_match": true,
+          "category": "0+1",
+          "virtual_prize_usd": 10
+        },
+        {
+          "method": "timesfm",
+          "line": 1,
+          "combination": [
+            11,
+            23,
+            36,
+            47,
+            61,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm",
+          "line": 2,
+          "combination": [
+            7,
+            25,
+            33,
+            46,
+            63,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm",
+          "line": 3,
+          "combination": [
+            10,
+            23,
+            40,
+            48,
+            63,
+            11
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm",
+          "line": 4,
+          "combination": [
+            10,
+            22,
+            36,
+            45,
+            60,
+            10
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm",
+          "line": 5,
+          "combination": [
+            12,
+            26,
+            35,
+            47,
+            60,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm3",
+          "line": 1,
+          "combination": [
+            10,
+            23,
+            35,
+            47,
+            60,
+            11
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm3",
+          "line": 2,
+          "combination": [
+            10,
+            26,
+            33,
+            45,
+            55,
+            11
+          ],
+          "white_matches": [
+            55
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm3",
+          "line": 3,
+          "combination": [
+            13,
+            23,
+            37,
+            50,
+            61,
+            11
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm3",
+          "line": 4,
+          "combination": [
+            12,
+            23,
+            35,
+            49,
+            60,
+            9
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "timesfm3",
+          "line": 5,
+          "combination": [
+            9,
+            19,
+            30,
+            46,
+            63,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "random_forest",
+          "line": 1,
+          "combination": [
+            14,
+            28,
+            39,
+            50,
+            60,
+            11
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "random_forest",
+          "line": 2,
+          "combination": [
+            15,
+            27,
+            38,
+            46,
+            59,
+            8
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "random_forest",
+          "line": 3,
+          "combination": [
+            17,
+            25,
+            36,
+            50,
+            60,
+            10
+          ],
+          "white_matches": [
+            17,
+            50
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "random_forest",
+          "line": 4,
+          "combination": [
+            15,
+            30,
+            39,
+            46,
+            60,
+            9
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "random_forest",
+          "line": 5,
+          "combination": [
+            13,
+            27,
+            43,
+            46,
+            57,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "xgboost",
+          "line": 1,
+          "combination": [
+            11,
+            34,
+            40,
+            47,
+            57,
+            9
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "xgboost",
+          "line": 2,
+          "combination": [
+            12,
+            33,
+            40,
+            48,
+            57,
+            9
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "xgboost",
+          "line": 3,
+          "combination": [
+            11,
+            32,
+            38,
+            51,
+            55,
+            7
+          ],
+          "white_matches": [
+            55
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "xgboost",
+          "line": 4,
+          "combination": [
+            8,
+            33,
+            40,
+            44,
+            59,
+            7
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "xgboost",
+          "line": 5,
+          "combination": [
+            9,
+            32,
+            38,
+            50,
+            59,
+            7
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lightgbm",
+          "line": 1,
+          "combination": [
+            16,
+            24,
+            39,
+            49,
+            57,
+            8
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lightgbm",
+          "line": 2,
+          "combination": [
+            15,
+            21,
+            36,
+            48,
+            53,
+            9
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lightgbm",
+          "line": 3,
+          "combination": [
+            19,
+            22,
+            35,
+            48,
+            56,
+            5
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lightgbm",
+          "line": 4,
+          "combination": [
+            16,
+            20,
+            45,
+            53,
+            60,
+            7
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lightgbm",
+          "line": 5,
+          "combination": [
+            16,
+            25,
+            37,
+            48,
+            55,
+            8
+          ],
+          "white_matches": [
+            48,
+            55
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lstm",
+          "line": 1,
+          "combination": [
+            7,
+            16,
+            31,
+            41,
+            49,
+            11
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lstm",
+          "line": 2,
+          "combination": [
+            5,
+            19,
+            33,
+            38,
+            44,
+            8
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lstm",
+          "line": 3,
+          "combination": [
+            8,
+            17,
+            31,
+            40,
+            48,
+            10
+          ],
+          "white_matches": [
+            17,
+            48
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lstm",
+          "line": 4,
+          "combination": [
+            5,
+            14,
+            30,
+            44,
+            50,
+            11
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "lstm",
+          "line": 5,
+          "combination": [
+            7,
+            18,
+            30,
+            36,
+            53,
+            10
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "arima_1_0_0",
+          "line": 1,
+          "combination": [
+            12,
+            24,
+            36,
+            47,
+            59,
+            11
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "arima_1_0_0",
+          "line": 2,
+          "combination": [
+            11,
+            26,
+            37,
+            42,
+            61,
+            8
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "arima_1_0_0",
+          "line": 3,
+          "combination": [
+            11,
+            28,
+            37,
+            51,
+            64,
+            9
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "arima_1_0_0",
+          "line": 4,
+          "combination": [
+            11,
+            23,
+            40,
+            43,
+            62,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "arima_1_0_0",
+          "line": 5,
+          "combination": [
+            13,
+            30,
+            31,
+            47,
+            61,
+            13
+          ],
+          "white_matches": [],
+          "special_match": true,
+          "category": "0+1",
+          "virtual_prize_usd": 10
+        },
+        {
+          "method": "markov",
+          "line": 1,
+          "combination": [
+            10,
+            24,
+            40,
+            42,
+            49,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "markov",
+          "line": 2,
+          "combination": [
+            2,
+            10,
+            17,
+            21,
+            49,
+            12
+          ],
+          "white_matches": [
+            17
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "markov",
+          "line": 3,
+          "combination": [
+            10,
+            17,
+            34,
+            48,
+            49,
+            6
+          ],
+          "white_matches": [
+            17,
+            48
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "markov",
+          "line": 4,
+          "combination": [
+            2,
+            10,
+            41,
+            42,
+            49,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "markov",
+          "line": 5,
+          "combination": [
+            10,
+            24,
+            34,
+            42,
+            49,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "historical_frequency",
+          "line": 1,
+          "combination": [
+            10,
+            18,
+            40,
+            42,
+            49,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "historical_frequency",
+          "line": 2,
+          "combination": [
+            10,
+            16,
+            26,
+            49,
+            68,
+            16
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "historical_frequency",
+          "line": 3,
+          "combination": [
+            10,
+            17,
+            48,
+            57,
+            63,
+            2
+          ],
+          "white_matches": [
+            17,
+            48
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "historical_frequency",
+          "line": 4,
+          "combination": [
+            22,
+            27,
+            30,
+            42,
+            49,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "historical_frequency",
+          "line": 5,
+          "combination": [
+            10,
+            16,
+            40,
+            42,
+            48,
+            1
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "weighted_frequency",
+          "line": 1,
+          "combination": [
+            10,
+            33,
+            48,
+            49,
+            68,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "weighted_frequency",
+          "line": 2,
+          "combination": [
+            6,
+            10,
+            51,
+            57,
+            68,
+            7
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "weighted_frequency",
+          "line": 3,
+          "combination": [
+            10,
+            17,
+            33,
+            49,
+            51,
+            3
+          ],
+          "white_matches": [
+            17
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "weighted_frequency",
+          "line": 4,
+          "combination": [
+            10,
+            29,
+            33,
+            40,
+            48,
+            1
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "weighted_frequency",
+          "line": 5,
+          "combination": [
+            10,
+            34,
+            48,
+            56,
+            58,
+            17
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian",
+          "line": 1,
+          "combination": [
+            10,
+            40,
+            62,
+            63,
+            68,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian",
+          "line": 2,
+          "combination": [
+            22,
+            40,
+            48,
+            62,
+            68,
+            6
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian",
+          "line": 3,
+          "combination": [
+            10,
+            11,
+            19,
+            30,
+            49,
+            1
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian",
+          "line": 4,
+          "combination": [
+            18,
+            32,
+            40,
+            63,
+            69,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian",
+          "line": 5,
+          "combination": [
+            10,
+            31,
+            40,
+            42,
+            68,
+            14
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "intervals",
+          "line": 1,
+          "combination": [
+            36,
+            39,
+            50,
+            56,
+            59,
+            9
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "intervals",
+          "line": 2,
+          "combination": [
+            1,
+            28,
+            39,
+            50,
+            66,
+            7
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "intervals",
+          "line": 3,
+          "combination": [
+            18,
+            21,
+            39,
+            50,
+            69,
+            7
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "intervals",
+          "line": 4,
+          "combination": [
+            36,
+            39,
+            50,
+            59,
+            60,
+            11
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "intervals",
+          "line": 5,
+          "combination": [
+            6,
+            30,
+            50,
+            56,
+            63,
+            4
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_three",
+          "line": 1,
+          "combination": [
+            11,
+            23,
+            28,
+            36,
+            47,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_three",
+          "line": 2,
+          "combination": [
+            12,
+            23,
+            26,
+            35,
+            60,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_three",
+          "line": 3,
+          "combination": [
+            10,
+            12,
+            26,
+            47,
+            60,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_three",
+          "line": 4,
+          "combination": [
+            10,
+            13,
+            23,
+            60,
+            63,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_three",
+          "line": 5,
+          "combination": [
+            12,
+            23,
+            48,
+            60,
+            63,
+            11
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_all",
+          "line": 1,
+          "combination": [
+            10,
+            36,
+            40,
+            47,
+            49,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_all",
+          "line": 2,
+          "combination": [
+            10,
+            40,
+            48,
+            49,
+            50,
+            12
+          ],
+          "white_matches": [
+            48,
+            50
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_all",
+          "line": 3,
+          "combination": [
+            10,
+            40,
+            48,
+            49,
+            60,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_all",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "ensemble_all",
+          "line": 5,
+          "combination": [
+            10,
+            40,
+            48,
+            49,
+            59,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        }
+      ]
+    },
+    {
+      "protocol": "virtual-v2.0",
+      "source_path": "prospective_v2/megamillions/2026-12-18.json",
+      "source_blob_sha": "2688b3bdd8986c2583200381ff00315a4835c9b4",
+      "source_record_sha256": "d32f2099a490b7051d73d421592b04b20ead34d1047c32ff1039d13063cd2cc9",
+      "generated_utc": "2026-12-16T16:04:03.331986+00:00",
+      "data_cutoff": "2026-12-15",
+      "deadline_et": "2026-12-18T20:00:00-05:00",
+      "canonical_sha256_verified": true,
+      "generated_timestamp_before_cutoff": true,
+      "commit_timestamp_verified_independently": false,
+      "group_count": 12,
+      "lines_scored": 48,
+      "unique_combinations": 41,
+      "duplicates": [
+        {
+          "combination": "10,30,40,48,49,12",
+          "positions": [
+            "A_equal:4",
+            "C_adaptive:4",
+            "D_agreement:4",
+            "E_diversified:4",
+            "genetic_coverage:4",
+            "combinatorial_coverage:4",
+            "v1_ensemble_all:4"
+          ]
+        },
+        {
+          "combination": "10,40,48,49,60,12",
+          "positions": [
+            "bayesian_dynamic:4",
+            "v1_ensemble_all:3"
+          ]
+        }
+      ],
+      "per_method": {
+        "A_equal": {
+          "lines": 4,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "B_selective": {
+          "lines": 4,
+          "white_hits": 4,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "C_adaptive": {
+          "lines": 4,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "D_agreement": {
+          "lines": 4,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "E_diversified": {
+          "lines": 4,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "genetic_coverage": {
+          "lines": 4,
+          "white_hits": 4,
+          "special_hits": 0,
+          "white_distribution": [
+            2,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "prize_lines": 1,
+          "virtual_prize_usd": 20
+        },
+        "combinatorial_coverage": {
+          "lines": 4,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "recent_frequency": {
+          "lines": 4,
+          "white_hits": 1,
+          "special_hits": 0,
+          "white_distribution": [
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "uniform_control": {
+          "lines": 4,
+          "white_hits": 2,
+          "special_hits": 0,
+          "white_distribution": [
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "bayesian_dynamic": {
+          "lines": 4,
+          "white_hits": 3,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "v1_ensemble_three": {
+          "lines": 4,
+          "white_hits": 0,
+          "special_hits": 0,
+          "white_distribution": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        },
+        "v1_ensemble_all": {
+          "lines": 4,
+          "white_hits": 4,
+          "special_hits": 0,
+          "white_distribution": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "prize_lines": 0,
+          "virtual_prize_usd": 0
+        }
+      },
+      "prize_lines": 1,
+      "virtual_prize_usd": 20,
+      "scored_lines": [
+        {
+          "method": "A_equal",
+          "line": 1,
+          "combination": [
+            16,
+            23,
+            26,
+            36,
+            49,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "A_equal",
+          "line": 2,
+          "combination": [
+            30,
+            34,
+            49,
+            55,
+            63,
+            7
+          ],
+          "white_matches": [
+            55
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "A_equal",
+          "line": 3,
+          "combination": [
+            8,
+            30,
+            36,
+            42,
+            48,
+            9
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "A_equal",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "B_selective",
+          "line": 1,
+          "combination": [
+            16,
+            24,
+            28,
+            50,
+            66,
+            8
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "B_selective",
+          "line": 2,
+          "combination": [
+            12,
+            39,
+            44,
+            49,
+            50,
+            12
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "B_selective",
+          "line": 3,
+          "combination": [
+            4,
+            19,
+            34,
+            36,
+            49,
+            7
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "B_selective",
+          "line": 4,
+          "combination": [
+            30,
+            39,
+            48,
+            49,
+            50,
+            6
+          ],
+          "white_matches": [
+            48,
+            50
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "C_adaptive",
+          "line": 1,
+          "combination": [
+            23,
+            32,
+            42,
+            55,
+            63,
+            6
+          ],
+          "white_matches": [
+            55
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "C_adaptive",
+          "line": 2,
+          "combination": [
+            7,
+            10,
+            16,
+            34,
+            46,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "C_adaptive",
+          "line": 3,
+          "combination": [
+            8,
+            11,
+            26,
+            36,
+            50,
+            8
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "C_adaptive",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "D_agreement",
+          "line": 1,
+          "combination": [
+            8,
+            33,
+            36,
+            39,
+            60,
+            10
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "D_agreement",
+          "line": 2,
+          "combination": [
+            6,
+            8,
+            33,
+            49,
+            55,
+            11
+          ],
+          "white_matches": [
+            55
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "D_agreement",
+          "line": 3,
+          "combination": [
+            11,
+            16,
+            27,
+            35,
+            48,
+            9
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "D_agreement",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "E_diversified",
+          "line": 1,
+          "combination": [
+            33,
+            36,
+            42,
+            50,
+            60,
+            11
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "E_diversified",
+          "line": 2,
+          "combination": [
+            11,
+            16,
+            39,
+            59,
+            63,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "E_diversified",
+          "line": 3,
+          "combination": [
+            17,
+            23,
+            26,
+            47,
+            57,
+            7
+          ],
+          "white_matches": [
+            17
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "E_diversified",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "genetic_coverage",
+          "line": 1,
+          "combination": [
+            12,
+            17,
+            22,
+            50,
+            55,
+            7
+          ],
+          "white_matches": [
+            17,
+            50,
+            55
+          ],
+          "special_match": false,
+          "category": "3+0",
+          "virtual_prize_usd": 20
+        },
+        {
+          "method": "genetic_coverage",
+          "line": 2,
+          "combination": [
+            18,
+            31,
+            36,
+            57,
+            68,
+            11
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "genetic_coverage",
+          "line": 3,
+          "combination": [
+            13,
+            15,
+            39,
+            46,
+            61,
+            9
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "genetic_coverage",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "combinatorial_coverage",
+          "line": 1,
+          "combination": [
+            33,
+            42,
+            50,
+            59,
+            60,
+            11
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "combinatorial_coverage",
+          "line": 2,
+          "combination": [
+            11,
+            36,
+            39,
+            63,
+            68,
+            6
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "combinatorial_coverage",
+          "line": 3,
+          "combination": [
+            16,
+            17,
+            23,
+            26,
+            57,
+            9
+          ],
+          "white_matches": [
+            17
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "combinatorial_coverage",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "recent_frequency",
+          "line": 1,
+          "combination": [
+            16,
+            40,
+            41,
+            44,
+            68,
+            16
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "recent_frequency",
+          "line": 2,
+          "combination": [
+            22,
+            27,
+            54,
+            57,
+            62,
+            16
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "recent_frequency",
+          "line": 3,
+          "combination": [
+            3,
+            14,
+            23,
+            58,
+            63,
+            10
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "recent_frequency",
+          "line": 4,
+          "combination": [
+            2,
+            10,
+            33,
+            48,
+            57,
+            1
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "uniform_control",
+          "line": 1,
+          "combination": [
+            11,
+            24,
+            37,
+            40,
+            60,
+            14
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "uniform_control",
+          "line": 2,
+          "combination": [
+            48,
+            57,
+            58,
+            63,
+            69,
+            9
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "uniform_control",
+          "line": 3,
+          "combination": [
+            1,
+            3,
+            13,
+            56,
+            70,
+            6
+          ],
+          "white_matches": [
+            70
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "uniform_control",
+          "line": 4,
+          "combination": [
+            1,
+            22,
+            23,
+            32,
+            34,
+            18
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian_dynamic",
+          "line": 1,
+          "combination": [
+            7,
+            24,
+            34,
+            36,
+            60,
+            11
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian_dynamic",
+          "line": 2,
+          "combination": [
+            11,
+            22,
+            39,
+            49,
+            50,
+            23
+          ],
+          "white_matches": [
+            50
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian_dynamic",
+          "line": 3,
+          "combination": [
+            25,
+            40,
+            55,
+            59,
+            68,
+            6
+          ],
+          "white_matches": [
+            55
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "bayesian_dynamic",
+          "line": 4,
+          "combination": [
+            10,
+            40,
+            48,
+            49,
+            60,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_three",
+          "line": 1,
+          "combination": [
+            11,
+            23,
+            28,
+            36,
+            47,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_three",
+          "line": 2,
+          "combination": [
+            12,
+            23,
+            26,
+            35,
+            60,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_three",
+          "line": 3,
+          "combination": [
+            10,
+            12,
+            26,
+            47,
+            60,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_three",
+          "line": 4,
+          "combination": [
+            10,
+            13,
+            23,
+            60,
+            63,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_all",
+          "line": 1,
+          "combination": [
+            10,
+            36,
+            40,
+            47,
+            49,
+            12
+          ],
+          "white_matches": [],
+          "special_match": false,
+          "category": "0+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_all",
+          "line": 2,
+          "combination": [
+            10,
+            40,
+            48,
+            49,
+            50,
+            12
+          ],
+          "white_matches": [
+            48,
+            50
+          ],
+          "special_match": false,
+          "category": "2+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_all",
+          "line": 3,
+          "combination": [
+            10,
+            40,
+            48,
+            49,
+            60,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        },
+        {
+          "method": "v1_ensemble_all",
+          "line": 4,
+          "combination": [
+            10,
+            30,
+            40,
+            48,
+            49,
+            12
+          ],
+          "white_matches": [
+            48
+          ],
+          "special_match": false,
+          "category": "1+0",
+          "virtual_prize_usd": 0
+        }
+      ]
+    }
+  ]
+}
