@@ -1,6 +1,40 @@
 import unittest
+import io
+import urllib.error
+from unittest.mock import patch
+import prospective_generate as pg
 import numpy as np
 import consenso_v2 as v
+class HistoryRetryTests(unittest.TestCase):
+    @patch("prospective_generate.time.sleep")
+    @patch("prospective_generate.urllib.request.urlopen")
+    def test_retries_503(self, get, sleep):
+        get.side_effect = [
+            urllib.error.HTTPError("https://data.ny.gov", 503, "Unavailable", {}, None),
+            io.BytesIO(b'[{"ok": true}]'),
+        ]
+        self.assertEqual(pg.fetch_history_json("https://data.ny.gov"), [{"ok": True}])
+        self.assertEqual(get.call_count, 2)
+        sleep.assert_called_once_with(4)
+
+    @patch("prospective_generate.time.sleep")
+    @patch("prospective_generate.urllib.request.urlopen")
+    def test_permanent_http_error_fails_immediately(self, get, sleep):
+        get.side_effect = urllib.error.HTTPError("https://data.ny.gov", 404, "Not found", {}, None)
+        with self.assertRaises(urllib.error.HTTPError):
+            pg.fetch_history_json("https://data.ny.gov")
+        self.assertEqual(get.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("prospective_generate.time.sleep")
+    @patch("prospective_generate.urllib.request.urlopen")
+    def test_exhaustion_fails_without_inventing_data(self, get, sleep):
+        get.side_effect = urllib.error.URLError("temporarily unavailable")
+        with self.assertRaises(urllib.error.URLError):
+            pg.fetch_history_json("https://data.ny.gov")
+        self.assertEqual(get.call_count, 5)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [4,8,16,32])
+
 class V2Tests(unittest.TestCase):
     def test_tie_and_diversity(self):
         a=np.ones(69);z=np.ones(26)
