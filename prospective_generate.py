@@ -1,5 +1,5 @@
 """Virtual prospective experiment; no real-money wagering."""
-import datetime as dt, hashlib, json, os, random, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, datetime as dt, hashlib, io, json, os, random, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -28,12 +28,12 @@ def preceding(game,d):
     d-=dt.timedelta(days=1)
     while d.weekday() not in GAMES[game][4]:d-=dt.timedelta(days=1)
     return d
-def fetch_history_json(url, attempts=5):
+def fetch_history(url, reader, attempts=5):
     """Retry transient upstream failures; never substitute stale/synthetic results."""
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(url, timeout=90) as response:
-                return json.load(response)
+                return reader(response)
         except urllib.error.HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == attempts-1:
                 raise
@@ -46,18 +46,89 @@ def fetch_history_json(url, attempts=5):
         delay = min(4 * 2**attempt, 60)
         print(f"History source unavailable ({error}); retry {attempt+2}/{attempts} in {delay}s", file=sys.stderr, flush=True)
         time.sleep(delay)
-def history(game,target):
-    ds,start,m,b,_=GAMES[game]
+
+def fetch_history_json(url, attempts=5):
+    return fetch_history(url, json.load, attempts)
+
+TEXAS = {
+    "powerball": "https://www.texaslottery.com/export/sites/lottery/Games/Powerball/Winning_Numbers/powerball.csv",
+    "megamillions": "https://www.texaslottery.com/export/sites/lottery/Games/Mega_Millions/Winning_Numbers/megamillions.csv",
+}
+
+def draw_days(game, start, last):
+    """The current Powerball number matrix predates Monday drawings."""
+    d=dt.date.fromisoformat(start); end=dt.date.fromisoformat(last)
+    while d<=end:
+        days=(2,5) if game=="powerball" and d<dt.date(2021,8,23) else GAMES[game][4]
+        if d.weekday() in days:
+            yield d.isoformat()
+        d+=dt.timedelta(days=1)
+
+def validate_history(game, target, rows):
+    _,start,m,b,_=GAMES[game]
+    pairs=sorted(rows)
+    dates=[];data=[]
+    for day,v in pairs:
+        if not start<=day<target or dt.date.fromisoformat(day).isoformat()!=day:
+            raise ValueError("out-of-range history date "+day)
+        if len(v)!=6 or len(set(v[:5]))!=5 or not all(1<=n<=m for n in v[:5]) or not 1<=v[5]<=b:
+            raise ValueError("invalid winning numbers for "+day)
+        dates.append(day);data.append(sorted(v[:5])+v[5:])
+    if len(dates)<60 or dates!=list(draw_days(game,start,dates[-1])):
+        raise ValueError("history incomplete, duplicated, or invalid draw dates")
+    # Do not require the current day's result before it is published.
+    # Earlier scheduled draws must be present before auditing or forecasting.
+    today=now().astimezone(ET).date()
+    before=min(today,dt.date.fromisoformat(target))-dt.timedelta(days=1)
+    if before.isoformat()>dates[-1]:
+        expected=list(draw_days(game,start,before.isoformat()))
+        if expected and expected[-1]>dates[-1]:
+            raise ValueError("history stale: expected "+expected[-1]+", got "+dates[-1])
+    return dates,data
+
+def new_york_rows(game,target):
+    ds,start,*_=GAMES[game]
     q=urllib.parse.urlencode({"$limit":5000,"$order":"draw_date ASC","$where":f"draw_date >= '{start}' AND draw_date < '{target}'"})
     raw=fetch_history_json("https://data.ny.gov/resource/"+ds+".json?"+q)
-    dates=[];data=[]
+    if not isinstance(raw,list):
+        raise ValueError("New York history is not a list")
+    rows=[]
     for row in raw:
         v=list(map(int,row["winning_numbers"].split()))
         if len(v)==5:v.append(int(row["mega_ball"]))
-        assert len(v)==6 and len(set(v[:5]))==5 and all(1<=n<=m for n in v[:5]) and 1<=v[5]<=b
-        dates.append(row["draw_date"][:10]);data.append(sorted(v[:5])+v[5:])
-    assert dates==sorted(set(dates)) and len(dates)>=60
-    return dates,data
+        rows.append((row["draw_date"][:10],v))
+    return rows
+
+def texas_rows(game,target):
+    _,start,*_=GAMES[game]
+    raw=fetch_history(TEXAS[game],lambda response:response.read().decode("utf-8-sig"))
+    rows=[]
+    for row in csv.reader(io.StringIO(raw),strict=True):
+        if not row or not any(x.strip() for x in row):
+            continue
+        name=row[0].strip().casefold().replace(" ","")
+        if name in ("gamename","game"):
+            continue
+        if name!=game or len(row)<10:
+            raise ValueError("unexpected Texas CSV row or game")
+        month,day,year=map(int,row[1:4])
+        day=dt.date(year,month,day).isoformat()
+        if start<=day<target:
+            rows.append((day,list(map(int,row[4:10]))))
+    return rows
+
+def history(game,target):
+    errors=[]
+    for source,loader in (("New York",new_york_rows),("Texas Lottery",texas_rows)):
+        try:
+            dates,data=validate_history(game,target,loader(game,target))
+        except (urllib.error.URLError,TimeoutError,ValueError,TypeError,KeyError,AttributeError,csv.Error) as exc:
+            errors.append(f"{source}: {exc}")
+            print(f"History {game}: {source} unavailable or invalid: {exc}",file=sys.stderr,flush=True)
+            continue
+        print(f"HISTORY {game}: {source}, {len(dates)} verified draws through {dates[-1]}",flush=True)
+        return dates,data
+    raise RuntimeError(f"No verified official history for {game}: "+"; ".join(errors))
 def prepare():
     t=now().astimezone(ET);plan={"created_utc":now().isoformat(),"games":{},"skipped":{}}
     for g in GAMES:
